@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+:root {
+    --bg-color: #0a0a0f;
+    --glow-1: #00d4ff;
+    --glow-2: #7c3aed;
+    --text-color: #e2e8f0;
+    --heading-color: #ffffff;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-color: #a29bfe;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+}
+
+[data-testid="stAppViewContainer"] > .main {
+    background-color: transparent;
+}
+
+/* Performant Animated Aurora Background */
+.background-aurora {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.5;
+    will-change: transform, opacity;
+}
+
+.glow1 {
+    top: -50%;
+    left: -50%;
+    width: 150vw;
+    height: 150vw;
+    background: var(--glow-1);
+    animation: move1 30s ease-in-out infinite alternate;
+}
+
+.glow2 {
+    bottom: -50%;
+    right: -50%;
+    width: 120vw;
+    height: 120vw;
+    background: var(--glow-2);
+    animation: move2 35s ease-in-out infinite alternate;
+}
+
+@keyframes move1 {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(20vw, 40vh) rotate(180deg); }
+}
+
+@keyframes move2 {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(-30vw, -20vh) rotate(180deg); }
+}
+
+
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stSidebar"] {
+    display: none;
+}
+
+/* --- Page Load Animation --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animated-section {
+    opacity: 0;
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+
+/* --- Title Styling --- */
+.app-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--heading-color);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* --- Glassmorphism Container --- */
+[data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] > div[data-testid^="stVerticalBlock"] {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.container-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--heading-color);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Buttons and Inputs --- */
+.stButton button {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.stButton button[kind="primary"] {
+    background-color: var(--accent-color);
+    border: none;
+}
+
+.stButton button[kind="primary"]:hover {
+    background-color: #b3a9ff;
+    transform: translateY(-2px);
+}
+
+[data-testid="stTextInput"], [data-testid="stNumberInput"], [data-testid="stTextArea"], [data-testid="stFileUploader"] {
+    background-color: rgba(15, 23, 42, 0.5);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+/* === Unified Theme Overrides (App-wide) === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --primary-1: #667EEA;
+    --primary-2: #D65AFA;
+    --primary-3: #915AFB;
+    --bg-deep-1: #0A0A0F;
+}
+
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: 'Inter', sans-serif !important;
+    color: #E2E8F0 !important;
+    background: var(--bg-deep-1) !important;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(102, 126, 234, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(214, 90, 250, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(145, 90, 251, 0.08) 0px, transparent 50%) !important;
+}
+
+/* Mesh gradient background and grid overlay from app landing */
+.mesh-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; opacity: 0.4; }
+.mesh-bg::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background:
+    radial-gradient(circle at 20% 50%, rgba(102,126,234,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(214,90,250,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(145,90,251,0.1) 0%, transparent 50%);
+    animation: meshMove 30s ease-in-out infinite; }
+@keyframes meshMove { 0%,100% { transform: translate(0,0) rotate(0deg);} 33% { transform: translate(5%,5%) rotate(2deg);} 66% { transform: translate(-5%,3%) rotate(-2deg);} }
+
+.grid-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image:
+    linear-gradient(rgba(145,90,251,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145,90,251,0.03) 1px, transparent 1px);
+    background-size: 50px 50px; pointer-events: none; z-index: -1; }
+
+#MainMenu, footer, header, [data-testid="stToolbar"] { visibility: hidden !important; }
+
+/* Cards/containers glass style */
+[data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] > div[data-testid^="stVerticalBlock"] {
+    background: rgba(15, 23, 42, 0.7) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 24px !important;
+    padding: 2rem !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+[data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] > div[data-testid^="stVerticalBlock"]:hover {
+    border-color: var(--primary-1) !important;
+    transform: translateY(-5px) !important;
+}
+
+/* Primary button gradient with animation */
+.stButton > button, [data-testid="stFormSubmitButton"] > button {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    font-family: 'Inter', sans-serif !important;
+    transition: all 0.3s ease !important;
+}
+/* Broaden primary button selector to catch all primary buttons */
+button[kind="primary"] {
+    background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 50%, var(--primary-3) 100%) !important;
+    background-size: 200% 200% !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(145, 90, 251, 0.3) !important;
+    animation: gradientSlide 3s ease infinite !important;
+}
+button[kind="primary"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 30px rgba(145, 90, 251, 0.4) !important;
+}
+
+/* Secondary button */
+[data-testid="stFormSubmitButton"] > button[kind="secondary"], .stButton > button[kind="secondary"] {
+    background: rgba(145, 90, 251, 0.05) !important;
+    border: 1px solid #4A5568 !important;
+    color: #A0AEC0 !important;
+}
+[data-testid="stFormSubmitButton"] > button[kind="secondary"]:hover, .stButton > button[kind="secondary"]:hover {
+    border-color: #A0AEC0 !important;
+    color: #E2E8F0 !important;
+    background-color: rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Inputs */
+[data-testid="stTextInput"], [data-testid="stNumberInput"], [data-testid="stTextArea"], [data-testid="stFileUploader"] {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Titles */
+.app-title { color: #F8FAFC !important; letter-spacing: -1px !important; }
+.gradient-text { background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 50%, var(--primary-3) 100%) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; background-clip: text !important; }
+
+/* Tweet header avatars used in pages */
+.tweet-avatar, .tweet-avatar-svg { border: 2px solid var(--primary-2) !important; box-shadow: 0 0 20px rgba(214, 90, 250, 0.3) !important; }
+
+/* Captions and small notes */
+.stCaption, .caption, .stMarkdown small { opacity: 0.8 !important; color: #94A3B8 !important; }
+
+/* Ensure Streamlit base primary buttons (including form submit) use unified gradient */
+[data-testid^="baseButton-"] {
+    background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 50%, var(--primary-3) 100%) !important;
+    background-size: 200% 200% !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(145, 90, 251, 0.3) !important;
+    animation: gradientSlide 3s ease infinite !important;
+}
+[data-testid^="baseButton-"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 30px rgba(145, 90, 251, 0.4) !important;
+}
+
+/* High-specificity override for Streamlit form submit primary buttons */
+[data-testid="stFormSubmitButton"] > button[kind="primary"],
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] > button,
+[data-testid="stForm"] button[kind="primary"],
+[data-testid="stForm"] [data-testid="baseButton-primary"]
+{
+    background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 50%, var(--primary-3) 100%) !important;
+    background-image: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 50%, var(--primary-3) 100%) !important;
+    background-color: transparent !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 6px 20px rgba(145, 90, 251, 0.35) !important;
+}
+[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover,
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] > button:hover,
+[data-testid="stForm"] button[kind="primary"]:hover,
+[data-testid="stForm"] [data-testid="baseButton-primary"]:hover
+{
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 30px rgba(145, 90, 251, 0.45) !important;
+}
+
+/* Apply gradient to generic buttons (no kind attr) and Home buttons */
+.stButton > button:not([kind]),
+.home-button-container .stButton > button
+{
+    background: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 50%, var(--primary-3) 100%) !important;
+    background-size: 200% 200% !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(145, 90, 251, 0.3) !important;
+    animation: gradientSlide 3s ease infinite !important;
+}
+.stButton > button:not([kind]):hover,
+.home-button-container .stButton > button:hover
+{
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 30px rgba(145, 90, 251, 0.4) !important;
+}
+
+
+/* --- Unified Tweet Header Styling (neon avatar ring) --- */
+[data-testid="stAppViewContainer"] .tweet-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 12px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+}
+[data-testid="stAppViewContainer"] .tweet-avatar-svg {
+    width: 55px !important;
+    height: 55px !important;
+    padding: 10px !important;
+    background: #000000 !important;
+    border-radius: 50% !important;
+    border: 2px solid var(--primary-2) !important;
+    box-shadow:
+        0 0 24px rgba(214, 90, 250, 0.45),
+        0 0 8px rgba(214, 90, 250, 0.6) inset !important;
+}
+[data-testid="stAppViewContainer"] .tweet-userinfo { margin-left: 4px !important; }
+[data-testid="stAppViewContainer"] .tweet-user {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    background: linear-gradient(135deg, var(--primary-2), #ffffff) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+[data-testid="stAppViewContainer"] .tweet-username {
+    font-size: 0.95rem !important;
+    color: #A0AEC0 !important;
+    margin: 0 !important;
+    opacity: 0.9 !important;
+}
