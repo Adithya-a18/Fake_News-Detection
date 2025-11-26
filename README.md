@@ -10,7 +10,7 @@ This tool helps analyze tweet-like content and provides a basic credibility chec
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Vijay-Mirji/Fake-News-Detection.git
+git clone https://github.com/Adithya-a18/Fake_News-Detection.git
 cd Fake-News-Detection/Prototype
 ```
 
